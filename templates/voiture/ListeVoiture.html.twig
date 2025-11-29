@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des voitures{% endblock %}
+
+{% block body %}
+<h1>Liste des voitures</h1>
+<a href="{{ path('add_voiture') }}">Ajouter une voiture</a>
+<table>
+    <thead>
+        <tr>
+            <th>Série</th>
+            <th>Modèle</th>
+            <th>Prix/Jour</th>
+            <th>Date Mise en Marche</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for voiture in voitures %}
+            <tr>
+                <td>{{ voiture.serie }}</td>
+                <td>{{ voiture.modele }}</td>
+                <td>{{ voiture.prixJour }}</td>
+                <td>{{ voiture.dateMiseEnMarche ? voiture.dateMiseEnMarche|date('Y-m-d') : '' }}</td>
+                <td>
+                    <a href="{{ path('update_voiture', {'id': voiture.id}) }}">Modifier</a>
+                    <a href="{{ path('delete_voiture', {'id': voiture.id}) }}">Supprimer</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

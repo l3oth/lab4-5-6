@@ -1,0 +1,51 @@
+security:
+    # Encoders / Password Hashers
+    password_hashers:
+        App\Entity\User:
+            algorithm: auto
+
+    # 🔐 User Providers (where Symfony loads users from)
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    # 🔥 Firewalls control how the system handles authentication
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            lazy: true
+            provider: app_user_provider
+
+            # 🔑 Login form authentication
+            form_login:
+                login_path: login
+                check_path: login
+                username_parameter: email
+                password_parameter: password
+                csrf_token_id: authenticate
+
+                default_target_path: app_voiture  
+
+            logout:
+                path: logout
+                target: login
+
+            # Allow using the user checker
+            remember_me: false
+
+    # 🔒 Access control (routes requiring login)
+    access_control:
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS } # if you create registration
+
+        # protect voiture management
+        - { path: ^/voiture, roles: ROLE_USER }
+        - { path: ^/modele, roles: ROLE_USER }
+
+        # everything else requires login
+        - { path: ^/, roles: ROLE_USER }

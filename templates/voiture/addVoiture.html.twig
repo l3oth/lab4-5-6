@@ -1,0 +1,15 @@
+{# templates/voiture/addVoiture.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une voiture{% endblock %}
+
+{% block body %}
+    <h1>Ajouter une voiture</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+    {{ form_end(form) }}
+
+    <br>
+    <a href="{{ path('app_voiture') }}" class="btn btn-secondary">Retour à la liste des voitures</a>
+{% endblock %}
